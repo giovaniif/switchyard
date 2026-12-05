@@ -635,8 +635,8 @@ the composer and session view in `App.tsx`.
   the mate is"). In any conversation of a mate (its main one, its Slack
   places) each answer is a bubble on the left in the mate's colour, with
   13 px type and tighter spacing than a session (`.mate-thread`,
-  `.mate-bubble`). Each bubble uses a tint of the mate's colour with the
-  page's regular text colour. The feature map checks text, links and inline
+  `.mate-bubble`). Each bubble uses a dark shade of the mate's colour with
+  white text. The feature map checks text, links and inline
   code at both viewport sizes for every mate colour. Code blocks, tables and
   diagrams inside keep the page's colours.
   The user's messages keep their grey bubble. Coding sessions are unchanged.

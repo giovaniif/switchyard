@@ -65,6 +65,8 @@
   --agent-teal: #0f8b8d;
   --agent-orange: #c2560c;
   --agent-slate: #556070;
+  --mate-bubble-ink: #ffffff;
+  --mate-bubble-shade: #000000;
   /* Slack's aubergine, for its connector tile and the badge on messages from Slack. */
   --slack-ink: #4a154b;
   --slack-fill: #f5edf5;
@@ -1431,17 +1433,18 @@ a.btn-primary.btn-small { color: var(--bg); justify-content: center; }
 .agent-suggestions .btn-quiet:hover:not(:disabled) { color: var(--ink); background: var(--side); }
 .agent-suggestions .btn-quiet span:first-child { flex: 1 1 0; }
 .agent-says { display: flex; align-items: center; gap: 8px; margin: 4px 0 -4px; font-size: 13px; }
-/* Keep each mate's colour visible while maintaining comfortable contrast for
-   long replies. Cards inside the bubble keep the page's colours. */
+/* Shade the mate's accent so white text stays readable even on amber. */
 .mate-thread { gap: 10px; }
 .mate-thread .agent-says { margin: 2px 0 -4px; font-size: 12px; }
 .mate-thread .bubble { padding: 8px 12px; font-size: 13px; line-height: 1.5; }
-.mate-bubble { align-self: flex-start; min-width: 0; max-width: 85%; padding: 8px 12px; border-radius: 16px 16px 16px 4px; color: var(--ink); background-color: var(--fill); background-color: color-mix(in srgb, var(--bg) 86%, var(--accent, var(--agent-slate))); }
+.mate-bubble { align-self: flex-start; min-width: 0; max-width: 85%; padding: 8px 12px; border-radius: 16px 16px 16px 4px; color: var(--mate-bubble-ink); background-color: var(--mate-bubble-shade); background-color: color-mix(in srgb, var(--accent, var(--agent-slate)) 48%, var(--mate-bubble-shade)); }
 .mate-bubble .prose { gap: 6px; font-size: 13px; line-height: 1.5; }
 .mate-bubble .prose h3 { font-size: 13px; }
 .mate-bubble .prose code { background: transparent; outline: 1px solid currentColor; outline-offset: -1px; font-size: 12px; }
 .mate-bubble .prose blockquote { border-left-color: currentColor; color: inherit; }
 .mate-bubble .prose :is(a, .file-link) { text-decoration-color: currentColor; }
+.mate-bubble .prose :is(a, .file-link):focus-visible { outline-color: currentColor; }
+.mate-bubble .prose :is(.file-link[aria-busy], .file-link-error) { color: inherit; }
 .mate-bubble .prose .file-link svg { color: inherit; }
 .mate-bubble :is(.copy-block, .md-table, .mermaid) { border-radius: 10px; background: var(--bg); color: var(--ink); }
 .mate-bubble .code { border-color: transparent; }

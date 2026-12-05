@@ -441,7 +441,7 @@ yv drive new --viewport mobile --steps '[{"click":"role:button:Open sessions"},{
 ### a-mates-answers-are-bubbles-in-its-colour
 A mate's conversation reads as a chat, smaller than a coding session: each
 of its answers is a bubble on the left tinted in the mate's own colour.
-Both amber and violet use the page text colour. Inline code, code blocks and
+Both amber and violet use white reply text. Inline code, code blocks and
 links stay readable inside it. Type is smaller than in a
 session (13 px against 14 px). The user's own message keeps its grey bubble
 on the right. A coding session's answers are unchanged: no bubble, 14 px. On
@@ -450,19 +450,22 @@ a phone the bubbles fit the window.
 ```sh
 yv api '{"op":"agent.save","agent":{"name":"TEST-Sunny","engine":"codex","model":"fake-fast","effort":"low","color":"amber"}}' --wait '{"op":"agent.saved"}' --save sunny=agent.id
 yv api '{"op":"agent.save","agent":{"name":"TEST-Night","engine":"codex","model":"fake-fast","effort":"low","color":"violet"}}' --wait '{"op":"agent.saved"}' --save night=agent.id
-yv api '{"op":"agent.ask","agentId":"{{sunny}}","text":"TEST-sunny says hi, see \u0060npm test\u0060 and https://example.com/TEST\n\n\u0060\u0060\u0060\nTEST-block line\n\u0060\u0060\u0060"}' --wait '{"op":"event","event":{"type":"turn_completed"}}'
+yv api '{"op":"agent.ask","agentId":"{{sunny}}","text":"TEST-sunny says hi, see \u0060npm test\u0060 and https://example.com/TEST\n\n\u0060\u0060\u0060\nTEST-block line\n\u0060\u0060\u0060\n\n[TEST missing file](TEST-mate-gone.csv)"}' --wait '{"op":"event","event":{"type":"turn_completed"}}'
 yv api '{"op":"agent.ask","agentId":"{{night}}","text":"TEST-night says hi"}' --wait '{"op":"event","event":{"type":"turn_completed"}}'
-yv drive agents --viewport desktop --steps '[{"click":"css:.agent-card[aria-label=\"TEST-Sunny\"] .agent-message"},{"expect":"css:.mate-bubble","text":"Echo: TEST-sunny says hi"},{"eval":"(() => { const b = document.querySelector(\".mate-bubble\"); const s = getComputedStyle(b); const col = document.querySelector(\".thread .column\").getBoundingClientRect(); const r = b.getBoundingClientRect(); const u = document.querySelector(\".thread .bubble\"); return [s.getPropertyValue(\"--accent\").trim(), s.color, getComputedStyle(b.querySelector(\".prose\")).fontSize, getComputedStyle(b.querySelector(\".prose code\")).color, getComputedStyle(b.querySelector(\".prose code\")).backgroundColor, getComputedStyle(b.querySelector(\".code\")).color, getComputedStyle(b.querySelector(\".prose a\")).color, Math.abs(r.left - col.left) < 2 && r.right < col.right - 40, getComputedStyle(u).backgroundColor, u.getBoundingClientRect().right > col.right - 2].join(\"|\"); })()","equals":"#b7791f|rgb(26, 26, 26)|13px|rgb(26, 26, 26)|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|rgb(26, 26, 26)|true|rgb(243, 243, 243)|true"},{"shot":"light-mate"}]'
-yv drive agents --viewport desktop --steps '[{"click":"css:.agent-card[aria-label=\"TEST-Night\"] .agent-message"},{"expect":"css:.mate-bubble","text":"Echo: TEST-night says hi"},{"eval":"(() => { const s = getComputedStyle(document.querySelector(\".mate-bubble\")); return [s.getPropertyValue(\"--accent\").trim(), s.color].join(\"|\"); })()","equals":"#7a3fd1|rgb(26, 26, 26)"},{"shot":"dark-mate"}]'
+yv drive agents --viewport desktop --steps '[{"click":"css:.agent-card[aria-label=\"TEST-Sunny\"] .agent-message"},{"expect":"css:.mate-bubble","text":"Echo: TEST-sunny says hi"},{"eval":"(() => { const b = document.querySelector(\".mate-bubble\"); const s = getComputedStyle(b); const col = document.querySelector(\".thread .column\").getBoundingClientRect(); const r = b.getBoundingClientRect(); const u = document.querySelector(\".thread .bubble\"); return [s.getPropertyValue(\"--accent\").trim(), s.color, getComputedStyle(b.querySelector(\".prose\")).fontSize, getComputedStyle(b.querySelector(\".prose code\")).color, getComputedStyle(b.querySelector(\".prose code\")).backgroundColor, getComputedStyle(b.querySelector(\".code\")).color, getComputedStyle(b.querySelector(\".prose a\")).color, Math.abs(r.left - col.left) < 2 && r.right < col.right - 40, getComputedStyle(u).backgroundColor, u.getBoundingClientRect().right > col.right - 2].join(\"|\"); })()","equals":"#b7791f|rgb(255, 255, 255)|13px|rgb(255, 255, 255)|rgba(0, 0, 0, 0)|rgb(26, 26, 26)|rgb(255, 255, 255)|true|rgb(243, 243, 243)|true"},{"shot":"light-mate"}]'
+yv drive agents --viewport desktop --steps '[{"click":"css:.agent-card[aria-label=\"TEST-Night\"] .agent-message"},{"expect":"css:.mate-bubble","text":"Echo: TEST-night says hi"},{"eval":"(() => { const s = getComputedStyle(document.querySelector(\".mate-bubble\")); return [s.getPropertyValue(\"--accent\").trim(), s.color].join(\"|\"); })()","equals":"#7a3fd1|rgb(255, 255, 255)"},{"shot":"dark-mate"}]'
 yv drive 'session:{{sid_echo}}' --viewport desktop --steps '[{"expect":"css:.thread .prose"},{"expect":"css:.mate-bubble","count":0},{"eval":"getComputedStyle(document.querySelector(\".thread .prose\")).fontSize","equals":"14px"}]'
 yv drive agents --viewport mobile --steps '[{"click":"css:.agent-card[aria-label=\"TEST-Sunny\"] .agent-message"},{"expect":"css:.mate-bubble","text":"Echo: TEST-sunny says hi","inViewport":true},{"eval":"(() => { const r = document.querySelector(\".mate-bubble\").getBoundingClientRect(); return r.left >= 0 && r.right <= document.documentElement.clientWidth && document.documentElement.scrollWidth <= document.documentElement.clientWidth; })()","equals":true},{"shot":"light-mate"}]'
-yv drive agents --viewport mobile --steps '[{"click":"css:.agent-card[aria-label=\"TEST-Night\"] .agent-message"},{"expect":"css:.mate-bubble","text":"Echo: TEST-night says hi","inViewport":true},{"eval":"getComputedStyle(document.querySelector(\".mate-bubble\")).color","equals":"rgb(26, 26, 26)"},{"shot":"dark-mate"}]'
+yv drive agents --viewport mobile --steps '[{"click":"css:.agent-card[aria-label=\"TEST-Night\"] .agent-message"},{"expect":"css:.mate-bubble","text":"Echo: TEST-night says hi","inViewport":true},{"eval":"getComputedStyle(document.querySelector(\".mate-bubble\")).color","equals":"rgb(255, 255, 255)"},{"shot":"dark-mate"}]'
+# A missing file is an expected refusal. Its inline explanation must stay readable.
+yv drive agents --allow-errors --steps '[{"click":"css:.agent-card[aria-label=\"TEST-Sunny\"] .agent-message"},{"click":{"role":"button","name":"TEST missing file","exact":true}},{"expect":"css:.mate-bubble .file-link-error[role=alert]","text":"TEST-mate-gone.csv was not found"},{"eval":"getComputedStyle(document.querySelector(\".mate-bubble .file-link-error\")).color","equals":"rgb(255, 255, 255)"},{"shot":"file-error"}]'
 ```
 
 ### every-mate-colour-is-readable
 
 Text, links and inline code in mate replies have at least 10:1 contrast over
-the bubble for every palette colour, and each bubble keeps its own visible tint.
+the bubble for every palette colour. Each dark bubble keeps its mate’s hue
+and uses white for all three kinds of text.
 
 ```sh
 check=$(cat <<'JS'
@@ -487,14 +490,14 @@ check=$(cat <<'JS'
   const code = getComputedStyle(bubble.querySelector(".prose code"));
   const codeBackground = pixel(code.backgroundColor);
   const composedCode = background.map((v, i) => (1 - codeBackground[3] / 255) * v + codeBackground[3] / 255 * codeBackground[i]);
-  const page = pixel(getComputedStyle(document.body).backgroundColor);
   const accent = pixel(style.getPropertyValue("--accent").trim());
   const link = getComputedStyle(bubble.querySelector(".prose a"));
   const ratios = [ratio(luminance(background), luminance(pixel(style.color))),
     ratio(luminance(background), luminance(pixel(link.color))),
     ratio(luminance(composedCode), luminance(pixel(code.color)))];
-  const tint = background.slice(0, 3).every((v, i) => Math.abs(v - (page[i] * 0.86 + accent[i] * 0.14)) <= 1);
-  if (Math.min(...ratios) < 10 || !tint || background[3] !== 255 || link.textDecorationLine !== "underline") {
+  const tint = background.slice(0, 3).every((v, i) => Math.abs(v - accent[i] * 0.48) <= 1);
+  const white = [style.color, link.color, code.color].every(colour => pixel(colour).every(v => v === 255));
+  if (Math.min(...ratios) < 10 || !tint || !white || background[3] !== 255 || link.textDecorationLine !== "underline") {
     throw new Error("Unreadable mate bubble: ratios " + ratios.map(v => v.toFixed(2)).join(", ") + ", fill " + background.join(", ") + ", tint " + tint);
   }
   return ratios.map(v => Number(v.toFixed(2)));
